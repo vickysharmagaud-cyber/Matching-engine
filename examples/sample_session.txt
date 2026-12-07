@@ -1,0 +1,11 @@
+# Sample replay: matching_engine_demo examples/sample_session.txt
+BUY  1 100.00 10
+BUY  2 99.00  5
+SELL 3 100.00 6      # fills 6 of order 1
+SELL 4 101.00 8
+BOOK
+BUY  5 101.50 12     # sweeps order 4 (8), rests 4 @ 101.50
+MODIFY 2 99.00 3     # size reduction: keeps priority
+MODIFY 1 100.50 4    # price change: cancel/replace, loses priority
+CANCEL 2
+CANCEL 999           # unknown id -> rejected
